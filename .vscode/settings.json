@@ -1,5 +1,15 @@
 {
     "cSpell.words": [
+        "columnspan",
+        "fromarray",
+        "haarcascade",
+        "haarcascades",
+        "imread",
+        "pady",
+        "skimage",
         "tobytes"
+    ],
+    "python.analysis.extraPaths": [
+        "./app"
     ]
 }
