@@ -83,8 +83,10 @@ def recognize_eye(eye_image):
         feature_vector = extract_lbp_features(eye_image)
 
         # Load the pre-trained KNN model
+        # nosec B301 -- loads this project's own model artifact (produced by
+        # the training step above), not data from an untrusted source.
         with open('knn_model.pkl', 'rb') as f:
-            knn_model = pickle.load(f)
+            knn_model = pickle.load(f)  # nosec B301
 
         # Perform recognition (prediction)
         identity = knn_model.predict([feature_vector])
