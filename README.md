@@ -1,90 +1,87 @@
 # EyeSentinel
-OptiGuard: Next-Gen Ocular Authentication Platform
 
-# EyeSentinel for Law Enforcement - OptiGuard
+A small desktop application for ocular (eye) biometric recognition, built as a learning
+project exploring classical computer-vision feature extraction and biometric matching.
 
-**OptiGuard** is a next-generation ocular authentication platform developed for law enforcement agencies. This platform leverages advanced biometric technology to provide secure and efficient identity verification using unique ocular features such as iris patterns and retinal scans.
+**What it actually does:**
+- Detects eyes in an image using OpenCV's Haar Cascade classifier
+- Extracts Local Binary Pattern (LBP) texture features from the detected eye region
+- Trains/uses a K-Nearest-Neighbors classifier to match a feature vector against known
+  identities
+- Stores feature vectors locally in a SQLite database (`data/criminal_eye_db.db` — the
+  filename is a holdover from an earlier "law enforcement" framing this README no longer
+  claims; the schema just stores an integer ID + feature vector, nothing more)
+- Provides a Tkinter desktop GUI (`gui/dashboard.py`) for interacting with the above
 
-## Table of Contents
+> **Known bug:** `app/recognition.py` saves/loads the trained model as a bare relative path
+> (`open('knn_model.pkl', ...)`), not `models/knn_model.pkl` — so it only finds the committed
+> model if the app happens to be run from inside `models/`. Worth fixing to use an absolute
+> path relative to the module file.
 
-- [Features](#features)
-- [Applications in Law Enforcement](#applications-in-law-enforcement)
-- [Technical Specifications](#technical-specifications)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
+This is a self-contained local demo — there is no cloud backend, no network API, no
+encryption layer, and no integration with any external database or agency. It's a portfolio
+project demonstrating classical (non-deep-learning) biometric feature extraction and
+matching, not a deployed or production biometric system.
 
-## Features
+## ⚠️ Ethical note
 
-- **Advanced Biometric Authentication**: State-of-the-art algorithms for iris and retina recognition.
-- **Real-time Identification and Verification**: Instant identity checks with integration to law enforcement databases.
-- **High Security and Privacy Standards**: End-to-end encryption and compliance with data protection regulations.
-- **Scalability and Flexibility**: Suitable for both small and large law enforcement agencies.
-- **User-Friendly Interface**: Easy-to-use interface, compatible with mobile devices.
-- **Continuous Learning and Adaptation**: Machine learning enhancements for evolving threat detection.
+Biometric identification (including eye/iris-based recognition) is sensitive technology with
+real potential for misuse in surveillance and profiling contexts. This project is for
+personal learning and portfolio purposes only — it has not been validated for accuracy,
+fairness, or robustness, and should not be used to make real identification or access-control
+decisions about real people.
 
-## Applications in Law Enforcement
+## Project Structure
 
-1. **Suspect Identification**: Quick and reliable identification of suspects in various scenarios.
-2. **Access Control**: Secure entry to restricted areas and sensitive information.
-3. **Fraud Prevention**: Real-time cross-referencing of ocular data to prevent identity fraud.
-4. **Surveillance Integration**: Automated identification of persons of interest through surveillance systems.
-
-## Technical Specifications
-
-- **Biometric Sensor Compatibility**: Supports a range of sensors for iris and retinal scanning.
-- **Data Processing**: Cloud-based with options for on-premises deployment.
-- **API Integration**: Open APIs for seamless integration with existing software and databases.
+```
+Eye-Sentinel/
+├── app/
+│   ├── detection.py         # Haar Cascade eye detection (OpenCV)
+│   ├── feature_extraction.py
+│   ├── recognition.py       # LBP feature extraction + KNN training/inference
+│   ├── database.py          # SQLite storage for feature vectors
+│   └── utils.py
+├── gui/
+│   └── dashboard.py         # Tkinter desktop UI
+├── data/
+│   └── criminal_eye_db.db   # Local SQLite database (empty by default)
+├── models/
+│   └── knn_model.pkl        # Trained KNN classifier
+├── tests/
+│   ├── test_detection.py
+│   └── test_recognition.py
+└── main.py                  # Entry point — launches the Tkinter GUI
+```
 
 ## Installation
 
-To set up OptiGuard, follow these steps:
-
-1. **Clone the repository:**
-
-   ```bash
-   git clone https://github.com/yourusername/OptiGuard.git
-   cd OptiGuard
-   ```
-2. **Install Dependencies:**
-    ```
-    npm install
-    ```
-3. **Configure environment variables:**
-   ```
-   Rename the .env.example to .env and update the configuration settings.
-   ```
-4. **Run the application:**
-   ```
-   npm start
-   ```
+```bash
+git clone https://github.com/Mangesh-Bhattacharya/Eye-Sentinel.git
+cd Eye-Sentinel
+pip install -r requirements.txt
+```
 
 ## Usage
 
-After installing and starting the application, you can access the OptiGuard platform through your web browser:
-    
-  ```
-    http://localhost:3000
-  ```
-- Log in with your credentials.
-- Follow the on-screen instructions to perform ocular authentication.
+```bash
+python main.py
+```
+
+This launches the Tkinter desktop GUI, from which you can capture/load an eye image, run
+detection + feature extraction, and train or query the KNN model.
 
 ## Contributing
-We welcome contributions from the community. To contribute:
-1. Fork the repository.
-2. Create a new branch (git checkout -b feature/YourFeature).
-3. Commit your changes (git commit -m 'Add a new feature').
-4. Push to the branch (git push origin feature/YourFeature).
-5. Open a pull request.
 
-Please read our [Contributing Guidelines](#ContributingGuidelines) for more details.
+1. Fork the repository.
+2. Create a new branch (`git checkout -b feature/YourFeature`).
+3. Commit your changes.
+4. Open a pull request.
 
 ## License
-This project is licensed under the MIT License - see the [License](#LICENSE) file for details.
+
+MIT License — see [LICENSE](LICENSE).
 
 ## Contact
-For questions or feedback, please contact:
-- Project Lead: [Mangesh Bhattacharya](https://www.linkedin.com/in/mangesh-bhattacharya-597158130/)
-- GitHub Issues: [GitHub Issues](#GitHub_Issues)
+
+- Author: [Mangesh Bhattacharya](https://www.linkedin.com/in/mangesh-bhattacharya-597158130/)
+- Issues: [GitHub Issues](https://github.com/Mangesh-Bhattacharya/Eye-Sentinel/issues)
